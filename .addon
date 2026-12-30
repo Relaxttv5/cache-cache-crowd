@@ -1,0 +1,10 @@
+{
+	"Title": "Cache Cache Crowd",
+	"Description": "Jeu multijoueur type Ou est Charlie (max 8 joueurs) : un chercheur en vue de dessus, des cacheurs dissimules dans une foule de PNJ IA.",
+	"Type": "game",
+	"Org": "relaxttv5",
+	"Ident": "cachecachecrowd",
+	"Tags": "game,multiplayer,hide-and-seek",
+	"Schema": 1,
+	"HasAssets": false
+}
