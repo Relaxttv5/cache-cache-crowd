@@ -6,7 +6,8 @@ namespace CacheCacheCrowd
 	/// Composant principal du mode de jeu, attache a la scene.
 	/// Il orchestre les manches via le RoundManager et cree la foule de PNJ IA.
 	/// </summary>
-	[EditorLibrary( "Game Mode", Group = "Cache Cache Crowd" )]
+	[Group( "Cache Cache Crowd" )]
+	[Title( "Game Mode" )]
 	public sealed class GameMode : Component
 	{
 		[Property]
@@ -28,7 +29,8 @@ namespace CacheCacheCrowd
 			// Instancie le gestionnaire de manches une seule fois si absent.
 			if ( Scene.GetComponent<RoundManager>() is null )
 			{
-				_ = Scene.CreateObject( true, "RoundManager" ).Components.Create<RoundManager>();
+				var go = new GameObject( true, "RoundManager" );
+				go.Components.Create<RoundManager>();
 			}
 
 			SpawnCrowd();

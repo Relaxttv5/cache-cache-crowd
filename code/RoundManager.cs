@@ -1,4 +1,5 @@
 using Sandbox;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -18,7 +19,7 @@ namespace CacheCacheCrowd
 
 		public Phase CurrentPhase { get; private set; } = Phase.Lobby;
 
-		private Dictionary<ulong, int> _scores = new();
+		private Dictionary<Guid, int> _scores = new();
 		private readonly List<PlayerController> _hiders = new();
 		private PlayerController _seeker;
 
@@ -96,6 +97,6 @@ namespace CacheCacheCrowd
 			_scores[p.Network.OwnerId] = s + 1;
 		}
 
-		public int GetScore( ulong id ) => _scores.TryGetValue( id, out var s ) ? s : 0;
+		public int GetScore( Guid id ) => _scores.TryGetValue( id, out var s ) ? s : 0;
 	}
 }

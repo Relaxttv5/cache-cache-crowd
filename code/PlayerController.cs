@@ -40,7 +40,7 @@ namespace CacheCacheCrowd
 					return;
 
 			// Vue de dessus : camera orthographique orientee vers le bas.
-			cam.IsOrthographic = true;
+			cam.Orthographic = true;
 			cam.Transform.Rotation = Rotation.LookAt( Vector3.Down );
 		}
 
@@ -50,7 +50,7 @@ namespace CacheCacheCrowd
 			if ( cam is null )
 					return;
 
-			cam.IsOrthographic = false;
+			cam.Orthographic = false;
 		}
 	}
 }

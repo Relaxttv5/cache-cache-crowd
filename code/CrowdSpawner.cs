@@ -10,7 +10,7 @@ namespace CacheCacheCrowd
 		public static Vector3 GetRandomSpawn( Scene scene )
 		{
 			// TODO: utiliser des SpawnPoints places dans la map, ou la bounding box.
-			var bounds = scene.PhysicsWorld.SceneBounds;
+			var bounds = scene.Bounds;
 			var x = Game.Random.Float( bounds.Mins.x, bounds.Maxs.x );
 			var y = Game.Random.Float( bounds.Mins.y, bounds.Maxs.y );
 
