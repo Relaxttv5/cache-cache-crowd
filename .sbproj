@@ -1,0 +1,29 @@
+{
+  "Title": "Cache Cache Crowd",
+  "Type": "game",
+  "Org": "local",
+  "Ident": "cachecachecrowd",
+  "Schema": 1,
+  "IncludeSourceFiles": false,
+  "Resources": null,
+  "PackageReferences": [],
+  "EditorReferences": null,
+  "IsStandaloneOnly": false,
+  "Metadata": {
+    "MaxPlayers": 8,
+    "MinPlayers": 1,
+    "TickRate": 50,
+    "GameNetworkType": "Multiplayer",
+    "MapSelect": "Unrestricted",
+    "RankType": "None",
+    "PerMapRanking": false,
+    "LeaderboardType": "None",
+    "CsProjName": "",
+    "StartupScene": "scenes/main.scene",
+    "ProjectTemplate": {
+      "Icon": "visibility",
+      "Order": -10,
+      "Description": "Cache-cache multijoueur en vue de dessus (s&box)."
+    }
+  }
+}
