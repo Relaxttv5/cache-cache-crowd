@@ -19,6 +19,9 @@ namespace CacheCacheCrowd
 		[Property, Range( 10, 200 )]
 		public int CrowdSize { get; set; } = 80;
 
+		/// <summary>
+		/// Prefab de PNJ. Si vide, des PNJ "placeholder" (boites colorees) sont crees.
+		/// </summary>
 		[Property]
 		public GameObject CrowdPrefab { get; set; }
 
@@ -41,17 +44,35 @@ namespace CacheCacheCrowd
 		/// </summary>
 		private void SpawnCrowd()
 		{
-			if ( CrowdPrefab is null )
-				return;
-
 			for ( int i = 0; i < CrowdSize; i++ )
 			{
-				var npc = CrowdPrefab.Clone();
+				var npc = CrowdPrefab is not null ? CrowdPrefab.Clone() : CreatePlaceholderNpc();
+
 				npc.Transform.Position = CrowdSpawner.GetRandomSpawn( Scene );
 
 				var ai = npc.Components.Get<CrowdAI>();
-				ai?.Randomize();
+				if ( ai is null )
+					ai = npc.Components.Create<CrowdAI>();
+
+				ai.Randomize();
 			}
+		}
+
+		/// <summary>
+		/// PNJ temporaire : un simple cube colore, en attendant un vrai modele.
+		/// </summary>
+		private GameObject CreatePlaceholderNpc()
+		{
+			var npc = new GameObject( true, "PNJ" );
+
+			var renderer = npc.Components.Create<ModelRenderer>();
+			renderer.Model = "models/dev/box.vmdl";
+			renderer.Tint = new Color( Game.Random.Float( 0.4f, 1f ), Game.Random.Float( 0.4f, 1f ), Game.Random.Float( 0.4f, 1f ) );
+
+			// Un cube de 50 unites, reduit pour ressembler a un personne vue de dessus.
+			npc.Transform.Scale = new Vector3( 0.35f, 0.35f, 0.7f );
+
+			return npc;
 		}
 	}
 }
