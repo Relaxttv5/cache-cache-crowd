@@ -1,0 +1,4 @@
+// Manifeste du addon s&box
+// Ce fichier indique a l'editeur le nom, la description et la structure du jeu.
+
+{ "Title": "Cache Cache Crowd", "Description": "Jeu multijoueur type Ou est Charlie (max 8 joueurs) : un chercheur en vue de dessus, des cacheurs dissimules dans une foule de PNJ IA.", "Tags": [ "game", "multiplayer", "hide-and-seek" ], "Type": "Game", "Version": "0.1.0" }
